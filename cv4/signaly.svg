@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 330" width="460" font-family="sans-serif" font-size="16">
+  <rect width="460" height="330" fill="#fff"/>
+  <g fill="none" stroke="#1f5fa8" stroke-width="2.5" stroke-linejoin="round">
+    <path d="M50 95L145 15V95L240 15V95L335 15V95L430 15V95"/>
+    <path d="M50 200V120L145 200V120L240 200V120L335 200V120L430 200V120"/>
+    <path d="M50 305L145 225L240 305L335 225L430 305"/>
+  </g>
+  <g fill="#222"><text x="15" y="60">1.</text><text x="15" y="165">2.</text><text x="15" y="270">3.</text></g>
+</svg>
