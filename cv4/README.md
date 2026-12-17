@@ -5,7 +5,7 @@
 - Vygenerovať na ESP32 štvorcový a pílový signál so zadanou frekvenciou.
 - Pochopiť vzťah medzi periódou kroku, počtom krokov a frekvenciou signálu.
 
-**Kód:** [cv4.ino](cv4.ino) · Externý generátor **odpojte**, merajte len výstup GPIO25.
+**Kód:** [cv4.ino](cv4.ino) · **Bez kitu:** [simulátor](https://vratislavr.github.io/esp32-dsp-simulator/#cv4) · Externý generátor **odpojte**, merajte len výstup GPIO25.
 
 Funkcia `loop()` je nastavená tak, aby sa periodicky opakovala vždy po minimálne 100 µs (konštanta `PERIOD`).
 Pri $N$ krokoch na jednu periódu signálu platí

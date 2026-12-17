@@ -18,6 +18,8 @@ Cvičiaci: Ing. Vratislav Režo, PhD.
 | [CV5](cv5/) | Funkčný generátor 2: sínus výpočtom a z tabuľky | [cv5.ino](cv5/cv5.ino) | nie |
 | [CV6](cv6/) | Samostatná úloha: FIR a IIR filter | vlastný z CV2 a CV3 | áno |
 
+Nemáte kit po ruke? Cvičenia si vyskúšate v [online simulátore](https://vratislavr.github.io/esp32-dsp-simulator/) s generátorom a osciloskopom, [návod je tu](docs/simulator.md).
+
 ## Pred prvým cvičením
 
 1. Nainštalujte si Arduino IDE a podporu ESP32: [docs/arduino-ide.md](docs/arduino-ide.md).
@@ -35,6 +37,7 @@ Cvičiaci: Ing. Vratislav Režo, PhD.
 - [Zapojenie pracoviska a nastavenie generátora](docs/zapojenie.md)
 - [Návrh filtrov v MATLABe a export koeficientov](docs/navrh-filtrov.md)
 - [Meranie vzorkovacej a medznej frekvencie](docs/meranie.md)
+- [Testovanie bez ESP32 v online simulátore](docs/simulator.md)
 - [Šablóna protokolu](docs/protokol.md)
 
 ## Odovzdávanie

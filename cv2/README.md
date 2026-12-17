@@ -6,7 +6,7 @@
 - Zistiť, ako zápis koeficientov ovplyvní vzorkovaciu frekvenciu.
 - Porovnať nameranú frekvenčnú odozvu s návrhom.
 
-**Kód:** [cv2.ino](cv2.ino) · **MATLAB:** [navrh_fir.m](../matlab/navrh_fir.m) · **Zapojenie:** [docs/zapojenie.md](../docs/zapojenie.md)
+**Kód:** [cv2.ino](cv2.ino) · **MATLAB:** [navrh_fir.m](../matlab/navrh_fir.m) · **Zapojenie:** [docs/zapojenie.md](../docs/zapojenie.md) · **Bez kitu:** [simulátor](https://vratislavr.github.io/esp32-dsp-simulator/#cv2)
 
 ## Úlohy
 

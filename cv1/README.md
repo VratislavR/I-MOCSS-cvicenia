@@ -6,7 +6,7 @@
 - Zmerať vzorkovaciu frekvenciu.
 - Implementovať FIR filter a optimalizovať ho kruhovým bufferom.
 
-**Kód:** [cv1.ino](cv1.ino)
+**Kód:** [cv1.ino](cv1.ino) · **Bez kitu:** [simulátor](https://vratislavr.github.io/esp32-dsp-simulator/#cv1)
 
 ## Úlohy
 
