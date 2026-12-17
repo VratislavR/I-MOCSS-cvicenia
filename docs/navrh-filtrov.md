@@ -10,7 +10,7 @@ Skripty sú v priečinku [matlab](../matlab/). Nastavte ho v MATLABe ako aktuál
 
 ## Rovnica filtra
 
-$$y[n] = \sum_{i=0}^{P} b_i\,x[n-i] - \sum_{j=1}^{Q} a_j\,y[n-j]$$
+$$y[n] = \sum_{i=0}^{P} b_i x[n-i] - \sum_{j=1}^{Q} a_j y[n-j]$$
 
 Platí pre $a_0 = 1$, čo funkcia `butter` zaručuje. FIR filter má len prvú sumu, IIR filter obe.
 
