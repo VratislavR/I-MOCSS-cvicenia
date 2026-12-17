@@ -49,9 +49,16 @@ každého zadania. Termíny, spôsob odovzdania a bodovanie oznámi cvičiaci.
 ## Literatúra
 
 - Smith, S. W.: *The Scientist and Engineer's Guide to Digital Signal Processing*. [dspguide.com](http://www.dspguide.com/pdfbook.htm)
+- Tan, L.: *Digital Signal Processing. Fundamentals and Applications*. Academic Press, 2008. Veľa riešených príkladov.
 - Proakis, J., Manolakis, D.: *Digital Signal Processing*. Prentice Hall, 2007.
 - Mitra, S. K.: *Digital Signal Processing. A Computer-Based Approach*. McGraw-Hill, 2006.
 - Púčik, J., Cocherová, E.: *Analýza biosignálov*. STU, 2008.
+- Scherbaum, F.: *Of Poles and Zeros. Fundamentals of Digital Seismology*. 2. vyd., Kluwer, 2001.
+- Ganssle, J.: *The Art of Designing Embedded Systems*. 2. vyd., Newnes, 2008.
+- Ganssle, J. G.: *The Art of Programming Embedded Systems*. Academic Press, 1992.
+- Ganssle, J. (ed.): *The Firmware Handbook*. Newnes, 2004. Kapitola 1 o práci s osciloskopom.
+- Gbati, I.: *Bare-Metal Embedded C Programming*. Packt, 2024.
+- Moore, J. H., Davis, C. C., Coplan, M. A., Greer, S. C.: *Building Scientific Apparatus*. 4. vyd., Cambridge University Press, 2009. Kapitola 6 o uzemnení a tienení.
 - [Dokumentácia Arduino pre ESP32](https://docs.espressif.com/projects/arduino-esp32/en/latest/)
 
 ## Podpora

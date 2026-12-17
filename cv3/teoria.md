@@ -22,7 +22,21 @@ Všeobecne:
 $$y[n] = \sum_{i=0}^{P} b_i x[n-i] - \sum_{j=1}^{Q} a_j y[n-j]$$
 
 > **Pozor na znamienko.** MATLAB vracia koeficienty `a` pre rovnicu, v ktorej sa spätná väzba **odčítava**. V niektorých knihách, na schémach
-> aj na prednáškach nájdete tvar so znamienkom plus, tam majú koeficienty $a_j$ opačné znamienko. Ak si to pomýlite, filter sa takmer isto rozkmitá.
+> aj na prednáškach nájdete tvar so znamienkom plus, tam majú koeficienty $a_j$ opačné znamienko. Smith má navyše **vymenené písmená**: `a` píše
+> pri vstupe a `b` pri spätnej väzbe. Ak si to pomýlite, filter sa takmer isto rozkmitá.
+
+### Číslicový RC článok
+
+Filter s jedným koeficientom v spätnej väzbe sa správa ako RC dolný priepust. Číslo pri $y[n-1]$ určuje, ako pomaly sa „kondenzátor“ nabíja:
+
+$$y[n] = (1 - p) \cdot x[n] + p \cdot y[n-1], \qquad p = e^{-2 \pi f_c / f_s}$$
+
+$f_c$ je medzná frekvencia pre pokles o 3 dB. Vzorec je približný a platí dobre, kým je $f_c$ oveľa menšia než $f_s$.
+
+> **Príklad:** Filter zo začiatku má $p$ = 0,9. Pri $f_s$ = 8 kHz je jeho medzná frekvencia −ln(0,9) / 2π · 8000 ≈ 134 Hz.
+> Ak chcete 50 Hz, vyjde $p$ = 0,9615 a rovnica je y[n] = 0,0385·x[n] + 0,9615·y[n−1].
+
+Sú to dve násobenia na vzorku a stačí jedna uložená hodnota. Na vyhladenie údajov zo snímača to často úplne postačí. Strmý filter z toho ale nebude.
 
 ## 2. FIR alebo IIR
 
@@ -33,6 +47,18 @@ $$y[n] = \sum_{i=0}^{P} b_i x[n-i] - \sum_{j=1}^{Q} a_j y[n-j]$$
 | Fáza | môže byť lineárna, tvar signálu sa zachová | nelineárna, rôzne frekvencie sa oneskoria rôzne |
 | Citlivosť na zaokrúhlenie koeficientov | malá | veľká |
 | Použitie | keď záleží na tvare signálu | keď záleží na rýchlosti a pamäti |
+
+### Čo znamená „zachová tvar signálu“
+
+Na obrázku prechádza ten istý impulz dvoma filtrami s rovnakou medznou frekvenciou:
+
+![Impulz za FIR filtrom má symetrické hrany, za IIR filtrom nesymetrické](../docs/obr/cv3-hrany.png)
+
+- **FIR s lineárnou fázou:** nábežná a dobežná hrana sú zrkadlovo rovnaké.
+- **IIR:** hrany sa líšia, zvlnenie je vždy až za nimi.
+
+Ani symetrický filter nie je bez chyby. Keď jeho oneskorenie odpočítate, zvlnenie sa objaví aj **pred** hranou, teda skôr, než sa niečo stalo.
+Seizmológom to komplikuje určenie presného začiatku otrasu. Ktorý filter je lepší, preto závisí od toho, čo chcete zo signálu zistiť.
 
 ## 3. Prenosová funkcia, póly a nuly
 
@@ -112,6 +138,13 @@ y[n] = 0,1·x[n] − (−0,9)·y[n−1] = 0,1·x[n] + 0,9·y[n−1]. Je to filte
 Pásmový priepust jednosmernú zložku potlačí. Offset pripočíta až program príkazom y += 2048.
 </details>
 
+<details><summary>5. Akú medznú frekvenciu má filter y[n] = 0,2·x[n] + 0,8·y[n−1] pri f<sub>s</sub> = 10 kHz?</summary>
+
+f<sub>c</sub> ≈ −ln(0,8) / 2π · 10 000 ≈ 355 Hz.
+</details>
+
 ## Kde čítať ďalej
 
-Smith, *The Scientist and Engineer's Guide to DSP*: kapitola 19 (Recursive Filters). Na prednáškach téma *IIR číslicové filtre*.
+Smith, *The Scientist and Engineer's Guide to DSP*: kapitola 19 (Recursive Filters).
+Tan, *Digital Signal Processing*: časť 6.3 o póloch, nulách a stabilite, 8.2 – 8.3 o bilineárnej transformácii a Butterworthovom filtri, 8.10 o presnosti koeficientov.
+Scherbaum, *Of Poles and Zeros*: názorný výklad pólov a núl na seizmických signáloch, kapitola 8 o zvlnení pred hranou. Na prednáškach téma *IIR číslicové filtre*.

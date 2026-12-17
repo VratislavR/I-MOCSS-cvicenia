@@ -15,6 +15,9 @@ alebo po akých veľkých skokoch tabuľku čítate. Takto pracujú aj moderné 
 
 Ak výpočet trvá dlhšie než `PERIOD`, krok sa predĺži a skutočná frekvencia je nižšia než vypočítaná. Tabuľka presúva prácu z behu programu do jeho prípravy.
 
+Existuje aj tretia cesta: nahradiť sínus krátkym polynómom, ktorý je dosť presný len pre danú úlohu. Pre 8-bitový DAC nemá zmysel počítať sínus na sedem
+platných číslic, ako to robí bežná knižnica.
+
 Tabuľka obsahuje hodnoty
 
 $$table[i] = 127 \sin\frac{2 \pi i}{1000}, \qquad i = 0, 1, \dots, 999$$
@@ -47,13 +50,22 @@ celom čísle, a tabuľka sa číta podľa jeho horných bitov. Pri $f_s$ = 40 k
 
 Pretečenie akumulátora tu neprekáža. Naopak, presne zodpovedá návratu na začiatok kruhu.
 
+**Menšia tabuľka vďaka interpolácii.** Keď pozícia padne medzi dve hodnoty, netreba brať tú nižšiu. Môžete medzi nimi viesť úsečku:
+
+$$y = T[i] + d \cdot (T[i+1] - T[i])$$
+
+$i$ je celá časť pozície, $d$ jej desatinná časť.
+
+> **Príklad:** Tabuľka má 64 hodnôt s rozkmitom ±127. Ak desatinnú časť zahodíte, chyba je až 12,4 kroku DAC. S interpoláciou najviac 0,15 kroku.
+> Je teda presnejšia než tabuľka s 1000 hodnotami bez interpolácie, kde je chyba do 0,8 kroku. Cenou je jedno násobenie navyše.
+
 ## 4. Prečo výstup nie je dokonalý sínus
 
 **Schody a obrazy.** DAC drží hodnotu do ďalšieho kroku. Vo frekvencii sa to prejaví tak, že okolo násobkov $f_s$ vzniknú **obrazy** žiadaného signálu:
 
 ![Žiadaný signál a jeho obrazy](../docs/obr/cv5-obrazy.png)
 
-Držanie hodnoty zároveň signál zoslabuje podľa krivky $\left|\frac{\sin(\pi f / f_s)}{\pi f / f_s}\right|$. Na obrázku je $f = f_s/5$ a obrazy sú výrazné.
+Držanie hodnoty zároveň signál zoslabuje podľa krivky $\left|\frac{\sin(\pi f / f_s)}{\pi f / f_s}\right|$. Na obrázku je $f = f_s/5$: obrazy sú výrazné a aj samotný signál je slabší o 0,58 dB.
 Keď je vzoriek na periódu veľa, obrazy sú slabé a ďaleko, takže ich odstráni jednoduchý RC filter.
 
 > **Príklad:** Pri 400 Hz a $f_s$ = 40 kHz je najbližší obraz na 39,6 kHz a je o 40 dB slabší než signál.
@@ -97,3 +109,4 @@ Zvyšné tri štvrtiny sú jej zrkadlové obrazy v čase alebo s opačným znami
 ## Kde čítať ďalej
 
 Na prednáškach téma *Oscilátory a funkčné generátory, DDS*. Smith, *The Scientist and Engineer's Guide to DSP*: kapitola 3, časť o prevode D/A.
+Tan, *Digital Signal Processing*: časť 8.11.1 o generovaní tónu IIR filtrom. Ganssle, *The Art of Designing Embedded Systems*: časť 4.4 o rýchlych približných výpočtoch funkcií.

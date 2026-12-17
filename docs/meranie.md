@@ -1,5 +1,11 @@
 # Meranie
 
+## Skôr než začnete
+
+- Zem sondy pripojte na GND kitu krátkym vodičom, **aj keď sa signál zobrazí bez nej**. Prúd si vtedy hľadá cestu cez zásuvku a USB a do merania sa dostane rušenie.
+- Prepínač na sonde (1× alebo 10×) musí súhlasiť s nastavením kanála. Inak bude napätie na obrazovke desaťkrát väčšie alebo menšie.
+- Sondu v polohe 10× skontrolujte na kalibračnom výstupe osciloskopu. Štvorec má mať rovné vrcholy, inak ju doladte skrutkou.
+
 ## Vzorkovacia frekvencia
 
 Program vzorkuje tak rýchlo, ako stihne prejsť funkciu `loop()`. Perióda vzorkovania je súčet času ADC,
@@ -12,6 +18,34 @@ výpočtu a DAC, preto sa s každou zmenou kódu mení.
 
 Merajte tam, kde sa signál mení najrýchlejšie (v strede rozkmitu). Pri vrchole môže mať niekoľko vzoriek
 po prevode na 8 bitov rovnakú hodnotu a schody splynú.
+
+## Ako dlho trvá kus programu
+
+Osciloskop vie merať aj program. Na začiatku meranej časti nastavte voľný vývod na HIGH, na konci na LOW:
+
+```cpp
+#define TEST_PIN 4              // voľný vývod GPIO4
+
+// do setup():
+pinMode(TEST_PIN, OUTPUT);
+
+// do loop():
+digitalWrite(TEST_PIN, HIGH);
+// meraná časť, napríklad výpočet filtra
+digitalWrite(TEST_PIN, LOW);
+```
+
+Sondu CH2 presuňte na GPIO4 a spúšťajte na nábežnú hranu. Z jedného priebehu odčítate tri veci:
+
+| Čo vidíte | Čo to znamená |
+|---|---|
+| šírka impulzu | čas meranej časti |
+| čas medzi dvoma nábežnými hranami | perióda vzorkovania $T_s$, teda druhý spôsob, ako zistiť $f_s$ |
+| rozmazaná dobežná hrana | čas kolíše, jej okraje sú najkratší a najdlhší prípad |
+
+Aj `digitalWrite` chvíľu trvá. Zmerajte najprv prázdny impulz, kde medzi HIGH a LOW nič nie je, a jeho šírku odčítajte.
+
+> Čas výpočtu merajte na kite. V simulátore nevychádza z vášho kódu, ale z nastavených hodnôt.
 
 ## Zisk
 

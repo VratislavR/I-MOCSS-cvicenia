@@ -26,6 +26,17 @@ uprav('čas [ms]', 'signál'); ylim([-1.2 1.75]);
 legend({'skutočný vstup 9 kHz','zdanlivý signál 1 kHz','vzorky pri f_s = 10 kHz'}, 'Location','north', 'Orientation','horizontal', 'Box','off');
 uloz(vystup, 'cv1-aliasing');
 
+%% CV1: priemer potláča šum, ale rozmazáva hrany
+rng(1); n = 0:299; cisty = double(n >= 100 & n < 200); zasum = cisty + 0.25*randn(size(n));
+figure('Color','w','Position',[50 50 900 320]); tiledlayout(1,3,'TileSpacing','compact');
+for M = [1 4 25]
+    nexttile; hold on; plot(n, filter(ones(1,M)/M, 1, zasum), 'Color', m, 'LineWidth', 1.3);
+    plot(n, cisty, 'Color', o, 'LineWidth', 1.5);
+    if M == 1, t = 'bez filtra'; else, t = sprintf('priemer, počet vzoriek %d', M); end
+    title(t, 'FontWeight','normal'); uprav('číslo vzorky n', 'signál'); ylim([-0.8 1.8]);
+end
+uloz(vystup, 'cv1-priemer');
+
 %% CV2: vplyv okna
 N = 50; Wn = 0.2; k = (0:N) - N/2;
 h1 = Wn*sinc(Wn*k);  h1 = h1/sum(h1);  h2 = fir1(N, Wn);
@@ -72,6 +83,19 @@ for p = [0.8 1 1.1]
     uprav('n', 'y[n]'); title(['pól p = ' cis(p,1)], 'FontWeight','normal'); ylim([0 max(1.1, p^20*1.05)]);
 end
 uloz(vystup, 'cv3-stabilita');
+
+%% CV3: hrany impulzu za FIR a IIR filtrom s rovnakou medznou frekvenciou
+n = -60:160; imp = double(n >= 0 & n < 80); [bi,ai] = butter(5, 0.2);
+wf = fzero(@(W) abs(gain1(fir1(60,W), 1, 0.2)) - 1/sqrt(2), [0.2 0.3]); bf = fir1(60, wf);
+yf = filter(bf, 1, [imp zeros(1,30)]); yf = yf(31:end);          % oneskorenie 30 vzoriek odstránené
+yi = filter(bi, ai, imp);
+figure('Color','w','Position',[50 50 900 340]); tiledlayout(1,2,'TileSpacing','compact');
+Y = {yf, yi}; mena = {'FIR s lineárnou fázou, posunutý späť o 30 vzoriek','IIR, Butterworth 5. rádu'};
+for i = 1:2
+    nexttile; hold on; plot(n, imp, 'Color', o, 'LineWidth', 1.2); plot(n, Y{i}, 'Color', m, 'LineWidth', 2);
+    uprav('číslo vzorky n', 'signál'); title(mena{i}, 'FontWeight','normal'); ylim([-0.3 1.3]); xlim([-40 140]);
+end
+uloz(vystup, 'cv3-hrany');
 
 %% CV4: harmonické zložky štvorca, píly a trojuholníka
 k = 1:15; A = {4/pi./k.*mod(k,2), 2/pi./k, 8/pi^2./k.^2.*mod(k,2)}; mena = {'štvorec','píla','trojuholník'};
@@ -127,6 +151,22 @@ fprintf('CV5: 32-bitový akumulátor pri fs 40 kHz: %.2f uHz\n', 4e4/2^32*1e6);
 th = 2*pi*400/40000; y = filter(sin(th), [1 -2*cos(th) 1], [1 zeros(1,199)]); fprintf('CV5: oscilátor 2cos = %.6f, odchýlka od sínusu %.1e\n', 2*cos(th), max(abs(y - sin(th*(1:200)))));
 b = fir1(40, 500/4000); [H,w] = freqz(b,1,65536); w = w/pi*4000; fprintf('CV6: FIR 40, 500 Hz, fs 8000: zisk v 500 Hz %.3f, -3 dB pri %.0f Hz, prechod 6.6/40 = %.3f -> %.0f Hz\n', interp1(w,abs(H),500), w(find(abs(H)<1/sqrt(2),1)), 6.6/40, 6.6/40*4000);
 fc = fzero(@(f) abs(gain1(fir1(40, f/4000), 1, 500/4000)) - 1/sqrt(2), [500 700]); fprintf('CV6: pre -3 dB pri 500 Hz treba navrhnúť %.0f Hz\n', fc);
+
+% šum, pretečenie, jeden pól, interpolácia v tabuľke
+r = randn(1,1e6); fprintf('CV1: šum po priemere zo 4: 1/%.2f, zo 100: 1/%.2f\n', 1/std(filter(ones(1,4)/4,1,r)), 1/std(filter(ones(1,100)/100,1,r)));
+[H,w] = freqz([1 1 1 1]/4, 1, 65536); H = abs(H); fprintf('CV1: priemer zo 4: najväčší zisk nad fs/4 %.3f (%.1f dB)\n', max(H(w>pi/2)), db(max(H(w>pi/2))));
+b = fir1(50,0.05); fprintf('CV2: súčet |b| = %.4f\n', sum(abs(b)));
+for q = [19 20], S = 2048*sum(abs(round(b*2^q))); fprintf('CV2: 2048 * súčet |b*2^%d| = %.4g, int32 max %.4g, zmestí sa: %d\n', q, S, 2^31-1, S <= 2^31-1); end
+a = 0.9; fa = -log(a)/(2*pi); fp = acos(1-(1-a)^2/(2*a))/(2*pi);
+fprintf('CV3: pól 0,9: časová konštanta %.2f vzorky, pri 8 kHz fc = %.1f Hz (presne %.1f Hz)\n', -1/log(a), 8000*fa, 8000*fp);
+fprintf('CV3: pre fc = 50 Hz pri fs = 8 kHz je pól %.4f\n', exp(-2*pi*50/8000));
+fprintf('CV3: FIR: pred hranou %.3f, maximum %.3f; IIR: pred hranou %.3f, maximum %.3f\n', min(yf(n<0)), max(yf), min(yi(n<0)), max(yi));
+x = (0:999999)/1e6;
+for N = [64 1000]
+    T = 127*sin(2*pi*(0:N)/N); i = floor(x*N); d = x*N - i; y = 127*sin(2*pi*x);
+    fprintf('CV5: tabuľka %d: najväčšia chyba bez interpolácie %.3f, s interpoláciou %.4f\n', N, max(abs(y - T(i+1))), max(abs(y - (T(i+1).*(1-d) + T(i+2).*d))));
+end
+fprintf('CV5: pokles signálu vplyvom schodov: fs/5 %.3f (%.2f dB), fs/100 %.5f\n', sinc(0.2), db(sinc(0.2)), sinc(0.01));
 
 function uprav(xl, yl)
     xlabel(xl); ylabel(yl); grid on; box off;

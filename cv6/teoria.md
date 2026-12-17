@@ -17,6 +17,20 @@ v poli správnej dĺžky.
 
 Pred návrhom skontrolujte, či sa zadanie vôbec dá splniť: všetky zadané frekvencie musia byť menšie než $f_s/2$.
 
+### Koľko koeficientov si môžete dovoliť
+
+Čas jednej vzorky má stálu časť (ADC, DAC, réžia) a časť, ktorá rastie s počtom koeficientov $K$:
+
+$$T_s \approx t_0 + K \cdot t_1$$
+
+Dve merania s rôznym $K$ stačia na odhad $t_0$ aj $t_1$.
+
+> **Príklad s vymyslenými číslami:** Pre 11 koeficientov nameriate $T_s$ = 105 µs, pre 51 koeficientov 125 µs. Jeden koeficient teda stojí 20 / 40 = 0,5 µs
+> a stála časť je 105 − 11 · 0,5 = 99,5 µs. Filter so 101 koeficientmi bude mať $T_s$ ≈ 150 µs, teda $f_s$ ≈ 6,7 kHz.
+
+Viac koeficientov dá strmší filter, ale zníži $f_s$. Pre FIR aj IIR robte odhad zvlášť. Ako čas zmerať presne, je v návode
+[Meranie](../docs/meranie.md#ako-dlho-trvá-kus-programu).
+
 ## 2. Vzorový príklad
 
 Zadanie: dolný priepust FIR, rád 40, medzná frekvencia 500 Hz. Nameraná $f_s$ je 8000 Hz.
@@ -67,3 +81,7 @@ Napríklad pri EKG lekár hodnotí tvar krivky, preto sa hodí FIR. Pri ekvaliz�
 
 Spočítajte násobenia: FIR má jedno na každý koeficient b. IIR má násobenia pre b aj pre a (okrem a₀ = 1). Strmosť porovnajte v jednom grafe z freqz.
 </details>
+
+## Kde čítať ďalej
+
+Smith, *The Scientist and Engineer's Guide to DSP*: kapitola 21 (Filter Comparison) porovnáva filtre, ktoré ste používali, podľa kvality aj rýchlosti.

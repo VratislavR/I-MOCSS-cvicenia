@@ -30,7 +30,20 @@ Program sa pozerá na hodiny `micros()` a čaká. Na tomto spôsobe sú dôleži
 > **Príklad:** `PERIOD` je 100 µs, krok v skutočnosti trvá 102 µs. Signál so 40 krokmi má frekvenciu 245 Hz namiesto 250 Hz, teda o 2 % menej.
 > Preto zadanie hovorí, aby ste `PERIOD` upravili podľa merania.
 
-Presnejšie je použiť hardvérový časovač, ktorý vyvolá prerušenie v presný okamih bez ohľadu na to, čo program práve robí.
+Čakanie v slučke je najjednoduchší z troch bežných spôsobov:
+
+| Spôsob | Kto stráži čas | Čo robí procesor medzitým | Presnosť kroku |
+|---|---|---|---|
+| čakanie v slučke (naše cvičenie) | program | nič užitočné, len sa pýta na čas | závisí od zvyšku programu |
+| prerušenie od časovača | hardvérový časovač | iný program, pri prerušení odskočí | dobrá, kolíše len o čas reakcie |
+| časovač a DMA | hardvér | iný program, pripravuje ďalší blok údajov | najlepšia |
+
+Je to ako čakanie na návštevu. Môžete stáť pri dverách, alebo si dať zvonček. **DMA** (direct memory access) je pomocník, ktorý dvere otvorí za vás:
+presúva údaje medzi pamäťou a perifériou bez procesora.
+
+Obsluha prerušenia má byť krátka. Ak trvá dlhšie než perióda časovača, ďalší krok sa nestihne a frekvencia opäť nesedí.
+
+Ako osciloskopom zmerať, koľko čas výpočtu naozaj trvá, je v návode [Meranie](../docs/meranie.md#ako-dlho-trvá-kus-programu).
 
 ## 3. Píla a trojuholník
 
@@ -76,4 +89,6 @@ Frekvencia je nízka, perióda teda príliš dlhá. PERIOD treba zmenšiť, prib
 
 ## Kde čítať ďalej
 
-Smith, *The Scientist and Engineer's Guide to DSP*: kapitola 3 (ADC and DAC). Na prednáškach téma *Oscilátory a funkčné generátory*.
+Smith, *The Scientist and Engineer's Guide to DSP*: kapitola 3 (ADC and DAC).
+Ganssle, *The Art of Designing Embedded Systems*: kapitola 4 (Real Time) o prerušeniach a meraní času.
+Gbati, *Bare-Metal Embedded C Programming*: kapitoly 9 (časovače) a 17 (DMA), príklady sú pre procesory Arm. Na prednáškach téma *Oscilátory a funkčné generátory*.

@@ -73,6 +73,15 @@ V programe je vynásobená vzorka aj koeficient, preto sa delí `MUL * MUL`. Naj
 | `int32_t` | 2,1 · 10<sup>9</sup> | nie, pretečie |
 | `int64_t` | 9,2 · 10<sup>18</sup> | áno |
 
+**Ako to zistiť pre ľubovoľný filter?** Najhorší prípad nastane, keď má každá vzorka najväčšiu možnú veľkosť a také znamienko, že sa všetky súčiny sčítajú:
+
+$$|y|_{max} = |x|_{max} \sum_{i=0}^{N} |b_i|$$
+
+> **Príklad:** Vzorky sú najviac 2048 a pre `fir1(50, 0.05)` je súčet absolútnych hodnôt 1,012. Predstavte si, že celými číslami nahradíme len koeficienty, vzorky nie.
+> S násobkom 2<sup>20</sup> vyjde 2048 · 1,012 · 2<sup>20</sup> ≈ 2,17 · 10<sup>9</sup>, čo je **tesne nad** rozsahom `int32_t`. S násobkom 2<sup>19</sup> je to 1,09 · 10<sup>9</sup> a súčet sa zmestí vždy.
+
+Pretečenie sa pri bežnom meraní nemusí ukázať, lebo takýto vstup je zriedkavý. Preto ho treba vypočítať, nie len vyskúšať.
+
 Delenie celých čísel zahadzuje zvyšok. V našom programe sa delí po každom násobení, zvyšok sa teda stratí 51-krát na jednu vzorku.
 V simulácii tým zisk v priepustnom pásme klesol z 0,978 na 0,959. Keby sa najprv všetko sčítalo a delilo až na konci, stratil by sa len raz.
 
@@ -103,5 +112,6 @@ Oneskorenie N/2 vzoriek vyplýva zo samotného filtra: výstup zodpovedá stredu
 
 ## Kde čítať ďalej
 
-Smith, *The Scientist and Engineer's Guide to DSP*: kapitola 16 (Windowed-Sinc Filters) a časti o fixed point a floating point v kapitole 28.
+Smith, *The Scientist and Engineer's Guide to DSP*: kapitola 16 (Windowed-Sinc Filters), 4 (DSP Software) o presnosti čísel a časti o fixed point a floating point v kapitole 28.
+Tan, *Digital Signal Processing*: časť 7.3 o metóde okien, 7.8 o presnosti koeficientov a 9.4 – 9.5 o výpočte filtra v celých číslach.
 Ingle, Proakis, *Digital Signal Processing using MATLAB*: kapitola 7, tabuľka 7.1 s parametrami okien.

@@ -105,6 +105,23 @@ Súčet koeficientov je zisk pre jednosmerný signál. Pri dolnom priepuste má 
 **Rád a počet koeficientov:** filter rádu $P$ má $P + 1$ koeficientov. Čím vyšší rád, tým strmší filter. S rádom 3 sa strmý filter
 urobiť nedá, aj keď si v MATLABe zadáte nízku medznú frekvenciu. Presvedčíte sa o tom v úlohe 4.
 
+### Na čo je dobrý obyčajný priemer
+
+Filter s rovnakými váhami sa volá **kĺzavý priemer**. Najlepšie sa hodí na potlačenie náhodného šumu. Signál je vo všetkých vzorkách
+podobný, šum je raz kladný a raz záporný, preto sa čiastočne odčíta. Ak sú chyby vzoriek navzájom nezávislé, priemer z $M$ vzoriek zmenší šum $\sqrt{M}$ ráz.
+
+![Impulz so šumom bez filtra, s priemerom zo 4 a z 25 vzoriek](../docs/obr/cv1-priemer.png)
+
+Oranžový je pôvodný signál, modrý je zašumený a potom filtrovaný. Viac vzoriek znamená menej šumu, ale pozvoľnejšie hrany. Niečo za niečo.
+
+> **Príklad:** Štyri vzorky zmenšia šum na polovicu, sto vzoriek na desatinu. Ďalšie desaťnásobné zlepšenie by si vyžiadalo až 10 000 vzoriek.
+
+Na oddelenie frekvencií sa kĺzavý priemer hodí zle. Priemer zo 4 vzoriek potlačí frekvencie $f_s/4$ a $f_s/2$ úplne, ale medzi nimi má zisk
+až 0,27, teda len −11 dB. Preto v CV2 budete váhy navrhovať.
+
+> **Trik:** Súčet netreba počítať stále odznova. Stačí pripočítať novú vzorku a odčítať tú, ktorá z priemeru vypadla. Priemer z 1000 vzoriek je potom
+> rovnako rýchly ako zo 4. Počítajte v celých číslach, pri type `float` by sa zaokrúhľovacie chyby postupne hromadili.
+
 ## 6. Kruhový buffer
 
 Filter potrebuje posledné vzorky. Jednoduchý spôsob je všetky posunúť o jedno miesto, ako ľudia v rade. Pri $N$ koeficientoch je to $N - 1$ presunov na každú vzorku.
@@ -144,7 +161,14 @@ Súčet dvoch susedných vzoriek je vždy nula, signál úplne potlačí. Je to 
 Výpočet filtra predĺži jeden prechod funkciou loop(), T<sub>s</sub> sa zväčší a f<sub>s</sub> klesne.
 </details>
 
+<details><summary>5. Koľko vzoriek treba spriemerovať, aby náhodný šum klesol na pätinu?</summary>
+
+Odmocnina z M má byť 5, teda M = 25 vzoriek.
+</details>
+
 ## Kde čítať ďalej
 
-Smith, *The Scientist and Engineer's Guide to DSP*: kapitola 3 (ADC and DAC) a 14 (Introduction to Digital Filters), [dspguide.com](http://www.dspguide.com/pdfbook.htm).
+Smith, *The Scientist and Engineer's Guide to DSP*: kapitola 3 (ADC and DAC), 14 (Introduction to Digital Filters) a 15 (Moving Average Filters), [dspguide.com](http://www.dspguide.com/pdfbook.htm).
+Tan, *Digital Signal Processing*: kapitola 2 o vzorkovaní, rekonštrukcii a kvantovaní s riešenými príkladmi.
+Ganssle, *The Art of Programming Embedded Systems*: kapitola 10 o vyhladzovaní nameraných hodnôt.
 Na prednáškach témy *Vzorkovanie, A/D a D/A subsystém* a *Implementácia FIR filtrov*.
