@@ -5,7 +5,7 @@
 - Vygenerovať harmonický signál priamym výpočtom a z tabuľky.
 - Zistiť, čo obmedzuje najvyššiu frekvenciu generátora.
 
-**Kód:** [cv5.ino](cv5.ino) · **MATLAB:** [export_c.m](../matlab/export_c.m) · **Bez kitu:** [simulátor](https://vratislavr.github.io/esp32-dsp-simulator/#cv5) · Externý generátor **odpojte**, merajte len výstup GPIO25.
+**Teória:** [teoria.md](teoria.md) · **Kód:** [cv5.ino](cv5.ino) · **MATLAB:** [export_c.m](../matlab/export_c.m) · **Bez kitu:** [simulátor](https://vratislavr.github.io/esp32-dsp-simulator/#cv5) · Externý generátor **odpojte**, merajte len výstup GPIO25.
 
 Jedna perióda sínusu má 1000 krokov, teoretická frekvencia je
 

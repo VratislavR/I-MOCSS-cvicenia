@@ -3,6 +3,8 @@
 Použite nadobudnuté vedomosti a vyriešte nasledujúce úlohy. Vychádzajte zo svojich riešení
 [CV2](../cv2/) a [CV3](../cv3/). Zmerajte kritické frekvencie a výsledok odprezentujte cvičiacemu.
 
+**Teória a postup:** [teoria.md](teoria.md)
+
 ## Úlohy
 
 ### 1. Lowpass FIR filter

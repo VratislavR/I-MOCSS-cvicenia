@@ -5,7 +5,7 @@
 - Implementovať IIR filter typu bandpass vo float aritmetike.
 - Overiť jeho medzné frekvencie meraním a výpočtom.
 
-**Kód:** [cv3.ino](cv3.ino) · **MATLAB:** [navrh_iir.m](../matlab/navrh_iir.m) · **Zapojenie:** [docs/zapojenie.md](../docs/zapojenie.md) · **Bez kitu:** [simulátor](https://vratislavr.github.io/esp32-dsp-simulator/#cv3)
+**Teória:** [teoria.md](teoria.md) · **Kód:** [cv3.ino](cv3.ino) · **MATLAB:** [navrh_iir.m](../matlab/navrh_iir.m) · **Zapojenie:** [docs/zapojenie.md](../docs/zapojenie.md) · **Bez kitu:** [simulátor](https://vratislavr.github.io/esp32-dsp-simulator/#cv3)
 
 ## Úlohy
 

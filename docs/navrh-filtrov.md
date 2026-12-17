@@ -7,6 +7,7 @@ Skripty sú v priečinku [matlab](../matlab/). Nastavte ho v MATLABe ako aktuál
 | [navrh_fir.m](../matlab/navrh_fir.m) | lowpass FIR filter (CV1, CV2, CV6) |
 | [navrh_iir.m](../matlab/navrh_iir.m) | bandpass IIR filter (CV3, CV6) |
 | [export_c.m](../matlab/export_c.m) | výpis vektora ako poľa v jazyku C |
+| [grafy_teoria.m](../matlab/grafy_teoria.m) | obrázky a príklady z teórie k cvičeniam |
 
 ## Rovnica filtra
 
