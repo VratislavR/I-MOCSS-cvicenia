@@ -9,7 +9,7 @@ niekoľko koeficientov tam, kde ich FIR potrebuje desiatky. Cenou je, že sa mô
 
 Najjednoduchší IIR filter má dve násobenia:
 
-$$y[n] = 0{,}1 \cdot x[n] + 0{,}9 \cdot y[n-1]$$
+$$y[n] = \text{0,1} \cdot x[n] + \text{0,9} \cdot y[n-1]$$
 
 Nový výstup je z 90 % starý výstup a z 10 % nová vzorka. Hodnota sa mení pomaly, filter teda vyhladzuje. Pripomína to hrniec s vodou,
 ktorého teplota sleduje horák s oneskorením.

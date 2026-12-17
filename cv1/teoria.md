@@ -66,7 +66,7 @@ ADC zaokrúhli napätie na jednu z konečného počtu hodnôt:
 
 Zaokrúhlenie sa správa ako pridaný šum. Pre sínus cez celý rozsah platí pre $B$ bitov odstup signálu od kvantizačného šumu
 
-$$SQNR = 6{,}02 B + 1{,}76 \ \text{dB}$$
+$$SQNR = \text{6,02} B + \text{1,76} \ \text{dB}$$
 
 To je 74,0 dB pre 12 bitov a 49,9 dB pre 8 bitov. Najslabším miestom nášho reťazca je teda DAC. Ak signál využije len 1 V z 3,3 V,
 odstup klesne ešte o 20 log(3,3) = 10,4 dB.

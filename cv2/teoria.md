@@ -14,7 +14,7 @@ $$h[n] = W_n \frac{\sin(\pi W_n n)}{\pi W_n n}, \qquad h[0] = W_n$$
 Problém je, že ich je nekonečne veľa. Necháme preto len 51 okolo stredu, lenže orezaním vzniknú na okrajoch ostré hrany a filter zle tlmí.
 **Okno** okraje plynulo stiahne k nule. Hammingovo okno pre rád $N$ je
 
-$$w[n] = 0{,}54 - 0{,}46 \cos\frac{2 \pi n}{N}$$
+$$w[n] = \text{0,54} - \text{0,46} \cos\frac{2 \pi n}{N}$$
 
 ![Koeficienty a frekvenčná odozva s oknom a bez okna](../docs/obr/cv2-okno.png)
 
@@ -25,7 +25,7 @@ priepustným a nepriepustným pásmom. Presne toto robí v MATLABe `fir1(50, 0.0
 
 Šírka prechodového pásma s Hammingovým oknom závisí len od rádu:
 
-$$\Delta W \approx \frac{6{,}6}{N}$$
+$$\Delta W \approx \frac{\text{6,6}}{N}$$
 
 > **Príklad:** Pri ráde 50 je ΔW ≈ 0,13. Filter s $W_n$ = 0,05 má teda prechodové pásmo širšie než samotné priepustné pásmo.
 > Nečakajte zvislú stenu, ale pozvoľný pokles.

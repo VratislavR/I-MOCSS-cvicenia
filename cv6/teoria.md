@@ -8,8 +8,8 @@
 
 ```mermaid
 flowchart LR
-  A[Program so správnym<br>počtom koeficientov] --> B[Zmeraj f<sub>s</sub>] --> C[Vypočítaj W<sub>n</sub>] --> D[Navrhni filter<br>a pozri freqz] --> E[Nahraj koeficienty] --> F[Zmeraj f<sub>s</sub><br>a medzné frekvencie]
-  F -->|f<sub>s</sub> sa zmenila| C
+  B[Zmeraj f<sub>s</sub>] --> C[Vypočítaj W<sub>n</sub>] --> D[Navrhni filter<br>a pozri freqz] --> E[Nahraj ho<br>a zmeraj znova]
+  E -->|f<sub>s</sub> sa zmenila| B
 ```
 
 $f_s$ závisí od počtu koeficientov a ich typu, **nie od ich hodnôt**. Preto ju môžete odmerať ešte pred návrhom s ľubovoľnými koeficientmi
